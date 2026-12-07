@@ -8,7 +8,13 @@ group by category
 order by category;
 
 /* Results for Query 1:
-Paste query output here.
+| category | ingredient_count | ingredient_names        |
+| -------- | ---------------- | ----------------------- |
+| dairy    | 1                | Parmesan                |
+| grains   | 1                | Rice                    |
+| pantry   | 1                | Olive oil               |
+| produce  | 3                | Garlic, Spinach, Tomato |
+| protein  | 2                | Chickpeas, Egg          |
 */
 
 -- 2. How many ingredients does each public recipe use, and what is its preparation time?
@@ -20,7 +26,10 @@ group by r.id, r.title, r.prep_minutes
 order by r.prep_minutes, r.title;
 
 /* Results for Query 2:
-Paste query output here.
+| title                           | prep_minutes | ingredient_count |
+| ------------------------------- | ------------ | ---------------- |
+| Spinach and Tomato Egg Scramble | 15           | 5                |
+| Garlic Chickpea Rice Bowl       | 25           | 5                |
 */
 
 -- 3. What ingredient quantities are needed for each public recipe?
@@ -32,7 +41,18 @@ where r.is_public = true
 order by r.title, i.name;
 
 /* Results for Query 3:
-Paste query output here.
+| title                           | ingredient | quantity | unit        |
+| ------------------------------- | ---------- | -------- | ----------- |
+| Garlic Chickpea Rice Bowl       | Chickpeas  | 1.00     | can         |
+| Garlic Chickpea Rice Bowl       | Garlic     | 2.00     | cloves      |
+| Garlic Chickpea Rice Bowl       | Olive oil  | 1.00     | tablespoon  |
+| Garlic Chickpea Rice Bowl       | Rice       | 1.00     | cup         |
+| Garlic Chickpea Rice Bowl       | Tomato     | 1.00     | each        |
+| Spinach and Tomato Egg Scramble | Egg        | 4.00     | each        |
+| Spinach and Tomato Egg Scramble | Olive oil  | 1.00     | tablespoon  |
+| Spinach and Tomato Egg Scramble | Parmesan   | 2.00     | tablespoons |
+| Spinach and Tomato Egg Scramble | Spinach    | 2.00     | cups        |
+| Spinach and Tomato Egg Scramble | Tomato     | 1.00     | each        |
 */
 
 -- 4. Which catalog ingredients appear most often across recipes?
@@ -47,7 +67,16 @@ order by recipe_count desc, i.name
 limit 10;
 
 /* Results for Query 4:
-Paste query output here.
+| name      | recipe_count | total_quantity_across_recipes |
+| --------- | ------------ | ----------------------------- |
+| Olive oil | 2            | 2.00                          |
+| Tomato    | 2            | 2.00                          |
+| Chickpeas | 1            | 1.00                          |
+| Egg       | 1            | 4.00                          |
+| Garlic    | 1            | 2.00                          |
+| Parmesan  | 1            | 2.00                          |
+| Rice      | 1            | 1.00                          |
+| Spinach   | 1            | 2.00                          |
 */
 
 -- 5. Which of the public recipes can use at least one of the viewer's pantry ingredients?
@@ -63,7 +92,9 @@ group by r.id, r.title
 order by matching_pantry_ingredients desc, r.title;
 
 /* Results for Query 5:
-Paste query output here. Run as the test user when validating RLS.
+| title                           | matching_pantry_ingredients | total_recipe_ingredients |
+| ------------------------------- | --------------------------- | ------------------------ |
+| Spinach and Tomato Egg Scramble | 2                           | 2                        |
 */
 
 -- 6. Which public recipes are saved most often?
@@ -76,5 +107,8 @@ group by r.id, r.title
 order by saves desc, r.title;
 
 /* Results for Query 6:
-Paste query output here.
+| title                           | saves | prep_minutes |
+| ------------------------------- | ----- | ------------ |
+| Garlic Chickpea Rice Bowl       | 0     | 25.0         |
+| Spinach and Tomato Egg Scramble | 0     | 15.0         |
 */
