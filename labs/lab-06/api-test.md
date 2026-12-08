@@ -13,14 +13,14 @@
 
 | Field | Result |
 |---|---|
-| Date/time | [Enter] |
-| Environment | [Local / deployed; do not list secrets] |
-| HTTP status | [Enter actual status] |
-| Duration | [Enter] |
-| Response `source` | [Expected: `spoonacular`] |
-| Number of recipes returned | [Enter] |
-| Redacted response snippet or screenshot reference | [Paste evidence] |
-| Pass? | [Yes / No] |
+| Date/time | 2026-12-08 02:35 UTC |
+| Environment | Local Express server (`/api/health` ready) |
+| HTTP status | Not run |
+| Duration | Not run |
+| Response `source` | Not run |
+| Number of recipes returned | Not run |
+| Redacted response snippet or screenshot reference | A Spoonacular key was not provided, so a successful upstream response could not be tested. |
+| Pass? | Not run |
 
 ## Error and fallback response
 
@@ -28,14 +28,14 @@ Test one recoverable failure at a time: unset the provider key, use a deliberate
 
 | Scenario | Expected behavior | Actual HTTP status / `reason` | Evidence | Pass? |
 |---|---|---|---|---|
-| Missing provider key | Helpful fallback, `provider_not_configured` | [Enter] | [Reference] | [ ] |
-| Invalid provider key (optional) | Helpful fallback, `provider_auth_failed` | [Enter] | [Reference] | [ ] |
-| HTTP 429 (optional) | Helpful fallback, `provider_rate_limited` | [Enter] | [Reference] | [ ] |
-| Timeout/network failure (optional) | Helpful fallback, `provider_timeout` or `provider_request_failed` | [Enter] | [Reference] | [ ] |
-| Invalid request body | HTTP 400 with validation message | [Enter] | [Reference] | [ ] |
+| Missing provider key | Helpful fallback, `provider_not_configured` | HTTP 200 / `provider_not_configured` (9 ms) | Fallback response fields: `source`, `reason`, `message`, `ingredients`; `source` was `fallback`. | Yes |
+| Invalid provider key (optional) | Helpful fallback, `provider_auth_failed` | HTTP 200 / `provider_auth_failed` (663 ms) | Used a deliberately invalid test value; response fields were `source`, `reason`, `message`, `ingredients`; `source` was `fallback`. | Yes |
+| HTTP 429 (optional) | Helpful fallback, `provider_rate_limited` | Not run | Not tested | Not run |
+| Timeout/network failure (optional) | Helpful fallback, `provider_timeout` or `provider_request_failed` | Not run | Not tested | Not run |
+| Invalid request body | HTTP 400 with validation message | HTTP 400 (2 ms) | Empty `ingredients` array returned an `error` field. | Yes |
 
 ## Observations
 
-- What happened when the provider was unavailable? [Record]
-- Did the server remain responsive, and were secrets absent from logs/responses? [Record]
-- Follow-up changes: [Record]
+- What happened when the provider was unavailable? The missing-key and invalid-key cases returned HTTP 200 fallback responses with the expected reasons.
+- Did the server remain responsive, and were secrets absent from logs/responses? Both server instances passed the health readiness check and handled the test request. The captured response field names did not include a key or upstream error body; no credentials or access tokens were recorded.
+- Follow-up changes: Supply a valid Spoonacular key locally and rerun the success case. The RLS report now records all eight access-control outcomes.
