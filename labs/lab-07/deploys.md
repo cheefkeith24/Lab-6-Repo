@@ -1,13 +1,11 @@
 # Deployments
 
-## Production deployment
-- Paste the Vercel deployment URL:
-- Deployment status/date:
-- Commit or branch deployed:
+## Part E: Pull request and deployments
+- Pull Request with visible change: [Paste PR URL]
+- Vercel Preview URL (before merge): [Paste Vercel Preview URL]
+- Production URL (after merge): [Paste Vercel Production URL]
 
-## Verification
-- Which pages or user stories did you verify in the deployed app?
-- Note any issues or differences from local development:
+## Rollback verification
+Instant Rollback / Promote to Production showed the previous version before we re-promoted the latest deployment. Paste or add the required screenshot here:
 
-## Evidence
-- Add or link required deployment screenshots here:
+- Rollback verification screenshot: [Add screenshot]

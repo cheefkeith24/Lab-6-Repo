@@ -1,13 +1,11 @@
 # Team
 
-## Team members
-- Name:
-- GitHub username:
-- Role/contribution:
+## Partner
+- Partner GitHub username: `jgeh1en`
 
-## Collaboration
-- How did the team coordinate and divide the work?
-- What was each member responsible for?
+## Reviewed and merged pull requests
+- My reviewed and merged pull request: [Paste my PR URL]
+- jgeh1en's reviewed and merged pull request: [Paste jgeh1en's PR URL]
 
-## Pull requests
-- Paste the relevant pull request URL(s):
+## `<h1>` merge conflict
+Both branches modified the exact same `<h1>` line in `index.html` after `main` moved forward, so Git could not automatically combine the changes. We merged `main` into the second branch, inspected the conflict markers, chose the final `<h1>` title, removed the markers, and committed the resolution.
