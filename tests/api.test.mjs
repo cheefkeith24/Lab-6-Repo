@@ -32,10 +32,6 @@ describe('API endpoints', () => {
     await expect(response.json()).resolves.toEqual({ ok: true });
   });
 
-  it('temporarily fails to verify the CI check', () => {
-    expect(false).toBe(true);
-  });
-
   it('rejects empty or invalid recipe ingredient lists', async () => {
     for (const ingredients of [[], ['rice', 2]]) {
       const response = await fetch(`${baseUrl}/api/recipe-ideas`, {
