@@ -24,15 +24,17 @@ afterAll(async () => {
   }
 });
 
-describe('API endpoints', () => {
-  it('returns a healthy status', async () => {
+describe('Story: Check service availability', () => {
+  it('AC: returns a healthy status from the health endpoint', async () => {
     const response = await fetch(`${baseUrl}/api/health`);
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ ok: true });
   });
+});
 
-  it('rejects empty or invalid recipe ingredient lists', async () => {
+describe('Story: Request recipe ideas', () => {
+  it('AC: rejects empty or invalid ingredient lists (edge case)', async () => {
     for (const ingredients of [[], ['rice', 2]]) {
       const response = await fetch(`${baseUrl}/api/recipe-ideas`, {
         method: 'POST',
@@ -48,7 +50,7 @@ describe('API endpoints', () => {
     }
   });
 
-  it('returns fallback suggestions with trimmed, capped ingredients when unconfigured', async () => {
+  it('AC: trims ingredient names, caps the list at 20, and provides fallback suggestions when unconfigured', async () => {
     const ingredients = Array.from({ length: 22 }, (_, index) => ` ingredient ${index} `);
     const response = await fetch(`${baseUrl}/api/recipe-ideas`, {
       method: 'POST',
